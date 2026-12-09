@@ -6,7 +6,7 @@ Medallion gold-lag og semantisk model til Power BI (PBIP/TMDL), bygget med Claud
 
 | Mappe / fil | Indhold |
 | --- | --- |
-| `CLAUDE.md` | Instruktioner til Claude Code (arbejdsgang, stil) |
+| `CLAUDE.md` | Instruktioner til Claude Code (arbejdsgang, navngivning, mappekort) |
 | `docs/naming_conventions.md` | Navngivningsregler (snake_case, `fact_` / `dim_`, `<navn>_key`) |
 | `docs/Guide_datamodellering.pdf` / `.docx` | Guide til fremtidige projekter |
 | `data/silver/` | Silver-Excel (kildedata) |
