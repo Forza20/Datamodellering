@@ -204,15 +204,15 @@ There is no returns data, so the template's "Return Rate" was replaced by margin
 ## 7. Refreshing data
 
 1. Load new CSV files into bronze (2.2). This is **manual**.
-2. Silver and gold are rebuilt **automatically** every day (see 7.1). To skip the wait, run `call silver.load_silver(); call gold.load_gold();` (2.3).
+2. Silver and gold are rebuilt **automatically** every Monday (see 7.1). To skip the wait, run `call silver.load_silver(); call gold.load_gold();` (2.3).
 3. Click **Refresh** in Power BI. This is **manual** as long as the report only lives in Desktop.
 
 ### 7.1 Daily job (pg_cron)
-Migration 8 creates the job `daily_load_silver_gold`:
+Migration 8 creates the job `daily_load_silver_gold`. The newest migration, `..._weekly_load.sql`, sets it to once a week (the name is kept):
 
 | | |
 |---|---|
-| Schedule | `0 5 * * *` = 05:00 UTC (06:00 Danish winter time, 07:00 summer time) |
+| Schedule | `0 5 * * 1` = Monday 05:00 UTC (06:00 Danish winter time, 07:00 summer time) |
 | Command | `call silver.load_silver(); call gold.load_gold();` |
 
 Run in the SQL Editor:
@@ -226,7 +226,7 @@ select status, return_message, start_time, end_time
 from cron.job_run_details order by start_time desc limit 10;
 
 -- Change the time (the same name updates the job)
-select cron.schedule('daily_load_silver_gold', '0 4 * * *',
+select cron.schedule('daily_load_silver_gold', '0 4 * * 1',
     $$call silver.load_silver(); call gold.load_gold();$$);
 
 -- Stop the job
